@@ -1,0 +1,774 @@
+<title>QFT Math Ladder</title>
+
+<style>
+/* ---------- tokens: light is the base, both dark paths redefine only tokens ---------- */
+:root{
+  --ground:#E7EAEC;
+  --surface:#F5F7F8;
+  --surface-hi:#FCFDFD;
+  --ink:#161A20;
+  --ink-2:#414B57;
+  --muted:#6C7684;
+  --rule:#C9D0D5;
+  --rule-soft:#DCE1E4;
+  --accent:#1B5E7E;
+  --accent-ink:#0F3E55;
+  --accent-wash:#D9E7EC;
+  --alert:#A8401E;
+  --alert-wash:#F0DED7;
+
+  --l0:#BAC1C7;
+  --l1:#8B96A6;
+  --l2:#4A7EA6;
+  --l3:#2A8A93;
+  --l4:#2E9970;
+  --l5:#54A244;
+
+  --shadow-1:0 1px 1px rgba(18,28,38,.05);
+  --shadow-2:0 1px 2px rgba(18,28,38,.06), 0 10px 24px -18px rgba(18,28,38,.5);
+
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style","Sitka Text",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0C141E;
+    --surface:#141E2A;
+    --surface-hi:#1A2634;
+    --ink:#DFE7F0;
+    --ink-2:#AEBAC7;
+    --muted:#7E8B9B;
+    --rule:#2B3947;
+    --rule-soft:#212D3A;
+    --accent:#6FBBD8;
+    --accent-ink:#A5D7EA;
+    --accent-wash:#152F3D;
+    --alert:#E07A54;
+    --alert-wash:#33201A;
+
+    --l0:#39485A;
+    --l1:#8E9BAC;
+    --l2:#6BA6CE;
+    --l3:#4FB3BB;
+    --l4:#4FBF91;
+    --l5:#7ECA6C;
+
+    --shadow-1:0 1px 1px rgba(0,0,0,.3);
+    --shadow-2:0 1px 2px rgba(0,0,0,.35), 0 10px 24px -18px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0C141E;
+  --surface:#141E2A;
+  --surface-hi:#1A2634;
+  --ink:#DFE7F0;
+  --ink-2:#AEBAC7;
+  --muted:#7E8B9B;
+  --rule:#2B3947;
+  --rule-soft:#212D3A;
+  --accent:#6FBBD8;
+  --accent-ink:#A5D7EA;
+  --accent-wash:#152F3D;
+  --alert:#E07A54;
+  --alert-wash:#33201A;
+
+  --l0:#39485A;
+  --l1:#8E9BAC;
+  --l2:#6BA6CE;
+  --l3:#4FB3BB;
+  --l4:#4FBF91;
+  --l5:#7ECA6C;
+
+  --shadow-1:0 1px 1px rgba(0,0,0,.3);
+  --shadow-2:0 1px 2px rgba(0,0,0,.35), 0 10px 24px -18px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+
+/* ---------- masthead ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+
+.mast{padding:44px 0 26px;border-bottom:1px solid var(--rule)}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 14px;
+}
+.mast h1{
+  font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.2vw,54px);
+  line-height:1.04;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance;
+}
+.mast h1 em{font-style:italic;color:var(--accent-ink)}
+.standfirst{
+  max-width:60ch;margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.62;
+}
+
+/* ---------- summary band ---------- */
+.summary{
+  display:grid;gap:20px;padding:22px 0 24px;border-bottom:1px solid var(--rule);
+  grid-template-columns:minmax(0,1fr) minmax(300px,auto);align-items:end;
+}
+@media (max-width:820px){.summary{grid-template-columns:1fr}}
+
+.distro-label{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:8px;
+}
+.distro{
+  display:flex;height:16px;width:100%;border-radius:2px;overflow:hidden;
+  background:var(--rule-soft);box-shadow:var(--shadow-1);
+}
+.distro span{transition:flex-grow .35s ease}
+.distro-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px}
+.distro-key div{
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.swatch{width:8px;height:8px;border-radius:1px;flex:none}
+
+.tiles{display:flex;gap:8px;flex-wrap:wrap}
+.tile{
+  background:var(--surface);border:1px solid var(--rule-soft);border-radius:4px;
+  padding:9px 14px 10px;min-width:88px;box-shadow:var(--shadow-1);
+}
+.tile b{
+  display:block;font-family:var(--mono);font-size:21px;font-weight:500;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2;
+}
+.tile span{
+  display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin-top:2px;
+}
+.tile.is-alert b{color:var(--alert)}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--rule);
+  position:sticky;top:0;z-index:20;background:var(--ground);
+}
+.search{
+  flex:1 1 210px;min-width:170px;background:var(--surface);color:var(--ink);
+  border:1px solid var(--rule);border-radius:4px;padding:7px 11px;font-size:14px;font-family:var(--sans);
+}
+.search::placeholder{color:var(--muted)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{
+  background:transparent;border:1px solid var(--rule);border-radius:99px;
+  padding:5px 13px;font-size:12.5px;color:var(--ink-2);cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;white-space:nowrap;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--ground)}
+.chip.ghost{border-style:dashed;color:var(--muted)}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;padding:30px 0 80px;align-items:start}
+@media (max-width:940px){.shell{grid-template-columns:1fr;gap:26px}}
+
+.rail{position:sticky;top:66px}
+@media (max-width:940px){.rail{position:static}}
+.rail h2{
+  font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 12px;font-weight:400;
+}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.rail a{
+  display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;
+  padding:7px 8px;border-radius:4px;text-decoration:none;color:var(--ink-2);
+  font-size:13px;transition:background .15s,color .15s;
+}
+.rail a:hover{background:var(--surface);color:var(--ink)}
+.rail a.on{background:var(--accent-wash);color:var(--accent-ink)}
+.rail .rn{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.rail .rt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail .rc{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.railbar{height:3px;border-radius:2px;background:var(--rule-soft);margin:9px 8px 0;overflow:hidden}
+.railbar i{display:block;height:100%;background:var(--l3);transition:width .3s ease,background .3s ease}
+.rail-foot{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule-soft)}
+
+/* ---------- legend ---------- */
+.legend{
+  background:var(--surface);border:1px solid var(--rule-soft);border-radius:5px;
+  padding:12px 13px;margin-bottom:22px;
+}
+.legend h3{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 9px;font-weight:400;
+}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.legend li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:9px;align-items:baseline;font-size:12.5px;color:var(--ink-2)}
+.legend b{font-family:var(--mono);font-weight:500;font-size:12px}
+
+/* ---------- sections ---------- */
+.tier{margin-bottom:34px;scroll-margin-top:78px}
+.tier-head{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:baseline;
+  width:100%;background:none;border:0;border-bottom:1px solid var(--ink);
+  padding:0 0 9px;margin:0 0 4px;text-align:left;cursor:pointer;
+}
+.tier-num{
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--accent);
+}
+.tier-head h2{
+  font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em;margin:0;
+}
+.tier-meta{
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.tier-blurb{
+  color:var(--muted);font-size:13px;margin:0 0 10px;max-width:70ch;line-height:1.55;
+}
+.tier[data-open="false"] .rows{display:none}
+.tier[data-open="false"] .tier-blurb{display:none}
+
+.rows{display:flex;flex-direction:column;gap:1px}
+
+/* ---------- row ---------- */
+.row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;
+  background:var(--surface);border:1px solid var(--rule-soft);border-radius:5px;
+  padding:11px 14px;transition:background .18s,border-color .18s;
+}
+.row:hover{background:var(--surface-hi);border-color:var(--rule)}
+.row.hidden{display:none}
+.row-main{min-width:0}
+.row-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px}
+.row-name{font-family:var(--serif);font-size:17px;line-height:1.3;letter-spacing:-.005em}
+.formula{
+  font-family:var(--mono);font-size:11.5px;color:var(--accent-ink);
+  background:var(--accent-wash);border-radius:3px;padding:2px 6px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+}
+.why{margin:3px 0 0;font-size:12.8px;color:var(--muted);line-height:1.5;max-width:72ch}
+
+/* ---------- the ladder ---------- */
+.ladder{display:flex;align-items:flex-end;gap:3px;flex:none}
+.rung{
+  width:12px;padding:0;background:var(--l0);border:0;border-radius:2px 2px 0 0;
+  cursor:pointer;opacity:.42;transition:opacity .15s,background .15s,transform .12s;
+}
+.rung:nth-child(1){height:9px}
+.rung:nth-child(2){height:13px}
+.rung:nth-child(3){height:17px}
+.rung:nth-child(4){height:21px}
+.rung:nth-child(5){height:25px}
+.rung:hover{opacity:.75;transform:translateY(-1px)}
+.rung.lit{opacity:1}
+.ladder-val{
+  font-family:var(--mono);font-size:12px;color:var(--muted);width:15px;text-align:right;
+  font-variant-numeric:tabular-nums;flex:none;
+}
+.rated .ladder-val{color:var(--ink-2)}
+
+@media (max-width:560px){
+  .row{grid-template-columns:1fr;gap:11px;align-items:start}
+  .ladder{justify-content:flex-start}
+}
+
+/* ---------- backup ---------- */
+details.backup{margin-top:8px}
+details.backup summary{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;list-style:none;
+}
+details.backup summary::-webkit-details-marker{display:none}
+details.backup summary:hover{color:var(--accent-ink)}
+.backup textarea{
+  width:100%;margin-top:10px;background:var(--surface);color:var(--ink-2);
+  border:1px solid var(--rule);border-radius:4px;padding:8px;
+  font-family:var(--mono);font-size:10.5px;line-height:1.45;resize:vertical;min-height:70px;
+}
+.backup-btns{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+
+.foot{
+  border-top:1px solid var(--rule);padding:22px 0 46px;color:var(--muted);
+  font-size:12.5px;line-height:1.6;max-width:74ch;
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+@media print{
+  .toolbar,.rail,.distro,.distro-key{display:none}
+  body{background:#fff;color:#000}
+  .row{break-inside:avoid;border-color:#bbb}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <p class="eyebrow">Self-audit · 153 topics · 10 tiers</p>
+    <h1>The math you actually need <em>before</em> quantum field theory</h1>
+    <p class="standfirst">Every mathematical move a first course in QFT will ask you to make — from Gaussian integrals to Berezin integration to winding numbers — laid out in dependency order. Rate each one 1 to 5. The bars fill like occupied energy levels, so the gaps in your foundation show up as gaps on the page.</p>
+  </header>
+
+  <section class="summary" aria-label="Overall coverage">
+    <div>
+      <div class="distro-label"><span>Coverage</span><span id="pct">0% rated</span></div>
+      <div class="distro" id="distro" role="img" aria-label="Distribution of self-ratings"></div>
+      <div class="distro-key" id="distroKey"></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><b id="statRated">0</b><span>Rated</span></div>
+      <div class="tile"><b id="statMean">—</b><span>Mean level</span></div>
+      <div class="tile is-alert"><b id="statGaps">0</b><span>Gaps (1–2)</span></div>
+      <div class="tile"><b id="statSolid">0</b><span>Fluent (5)</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input class="search" id="search" type="search" placeholder="Search topics — e.g. Grassmann, residue, Noether" aria-label="Search topics">
+    <div class="chips" role="group" aria-label="Filter by rating">
+      <button class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="unrated" aria-pressed="false">Unrated</button>
+      <button class="chip" data-filter="gap" aria-pressed="false">Gaps 1–2</button>
+      <button class="chip" data-filter="mid" aria-pressed="false">Shaky 3</button>
+      <button class="chip" data-filter="solid" aria-pressed="false">Solid 4–5</button>
+    </div>
+    <button class="chip ghost" id="reset">Clear all ratings</button>
+  </div>
+
+  <div class="shell">
+    <nav class="rail" aria-label="Tier navigation">
+      <h2>The ladder</h2>
+      <ol id="railList"></ol>
+      <div class="rail-foot">
+        <details class="backup">
+          <summary>Backup &amp; restore</summary>
+          <textarea id="code" spellcheck="false" placeholder="Your save code appears here"></textarea>
+          <div class="backup-btns">
+            <button class="chip" id="copyCode">Copy code</button>
+            <button class="chip" id="applyCode">Restore</button>
+          </div>
+        </details>
+      </div>
+    </nav>
+
+    <main id="main">
+      <div class="legend">
+        <h3>What the numbers mean</h3>
+        <ul>
+          <li><b style="color:var(--l1)">1</b><span>Never seen it, or the name means nothing.</span></li>
+          <li><b style="color:var(--l2)">2</b><span>Recognise it; couldn't use it unprompted.</span></li>
+          <li><b style="color:var(--l3)">3</b><span>Can follow a worked example, not produce one.</span></li>
+          <li><b style="color:var(--l4)">4</b><span>Can do it alone, slowly, with a reference open.</span></li>
+          <li><b style="color:var(--l5)">5</b><span>Fluent — it's a step, not a task.</span></li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <footer class="foot wrap" style="padding-left:0;padding-right:0">
+    <p>Tiers run roughly in dependency order: everything in I–V is assumed on day one of a QFT course, VI–VIII is the course itself, IX–X is where it goes next. Ratings save in this browser automatically; use <b>Backup &amp; restore</b> to move them elsewhere.</p>
+  </footer>
+</div>
+
+<script>
+const DATA=[
+{id:"analysis",num:"I",title:"Analytic Toolkit",blurb:"The calculus that has to be automatic. If you are still thinking about these, you will lose the physics inside the bookkeeping.",items:[
+["Multivariable differentiation","∂f/∂xᵘ, chain rule","Every field equation is a PDE in four variables; the chain rule is what makes a change of variables tractable."],
+["Jacobians and change of variables","dⁿx = |det J| dⁿy","Needed the moment you rescale a field or shift a loop momentum inside an integral."],
+["Gaussian integrals, 1-D and n-D","∫e^(−½xᵀAx+Jᵀx) = √((2π)ⁿ/det A)·e^(½JᵀA⁻¹J)","The single most-used formula in QFT. The entire free path integral is this identity with A the kinetic operator."],
+["Determinants via traces of logs","det A = exp tr ln A","Every one-loop correction is a functional determinant, and this is how you turn it into something computable."],
+["Contour integration and residues","∮dz f(z) = 2πi Σ Res","The energy component of every loop integral is done by closing a contour and collecting poles."],
+["Branch points, cuts and continuation","ln(−s) = ln s ∓ iπ","Particle-production thresholds appear as branch cuts; amplitudes are analytic functions of s, t, u."],
+["Wick rotation","t → −iτ, so e^(iS) → e^(−S_E)","Turns oscillatory Minkowski integrals into convergent Euclidean ones. Used constantly and quietly."],
+["The iε prescription","1/(p² − m² + iε)","Encodes causality by choosing which side of each pole the contour runs; it is a physics choice, not a typo."],
+["Fourier transforms and 2π conventions","φ(x) = ∫d⁴p/(2π)⁴ e^(−ip·x) φ̃(p)","Position and momentum space are used interchangeably; factor-of-2π discipline is a genuine skill."],
+["Dirac delta and distributions","∫d⁴x e^(ip·x) = (2π)⁴δ⁴(p)","Momentum conservation at every vertex is a delta function. Fields themselves are distributions, not functions."],
+["Sokhotski–Plemelj and principal value","1/(x ± iε) = P(1/x) ∓ iπδ(x)","Splits a propagator into dispersive and absorptive parts; this is the machinery behind the optical theorem."],
+["Convolution theorem","(f∗g)~ = f̃·g̃","A product of propagators in position space is a loop integral in momentum space. Same statement, two costumes."],
+["Taylor and Laurent series","Σ cₙ zⁿ","Perturbation theory is an expansion in the coupling; Laurent series appear as 1/ε poles in dim reg."],
+["Asymptotic (divergent) series","Σ aₙgⁿ with aₙ ~ n!","The QFT perturbation series does not converge. Knowing what an asymptotic expansion is stops that being a crisis."],
+["Gamma and Beta functions","Γ(z), B(a,b) = Γ(a)Γ(b)/Γ(a+b)","Dimensional regularisation spits out Γ(2 − d/2); its poles are literally the ultraviolet divergences."],
+["Saddle point and steepest descent","∫e^(iS/ħ) ≈ e^(iS_cl/ħ)·(fluctuations)","Gives the classical limit, the loop expansion, and instantons — all from one approximation."],
+["Special functions","K₁(mr), Pₗ(cos θ), ₂F₁","Euclidean propagators are Bessel functions; partial-wave expansions are Legendre polynomials."],
+["Combinatorics and factorials","n!, binomial coefficients","Symmetry factors and the counting of Wick contractions are pure combinatorics."],
+["Linear ODEs and Green's functions","(□ + m²)G(x−y) = −iδ⁴(x−y)","The propagator is a Green's function. This is the definition, not an analogy."],
+["Wave and Klein–Gordon equations","(□ + m²)φ = 0","The free field equation. Separation of variables gives the plane-wave mode expansion you quantise."],
+["Completeness and eigenfunction expansions","Σₙ ψₙ(x)ψₙ*(y) = δ(x−y)","Expanding a field in modes presumes the modes are complete; this is the statement that they are."]]},
+
+{id:"index",num:"II",title:"Index Gymnastics and Linear Algebra",blurb:"QFT is written in indices. This tier is about being able to read and manipulate an expression without translating it into anything else first.",items:[
+["Einstein summation convention","AᵘBᵤ ≡ Σᵘ AᵘBᵤ","Repeated index means sum. Every line of every QFT text assumes you never think about this again."],
+["Raising and lowering with the metric","Aᵘ = ηᵘᵛAᵥ","Upper and lower indices are different objects. The metric is the only thing allowed to convert them."],
+["Symmetric and antisymmetric parts","T⁽ᵘᵛ⁾ and T[ᵘᵛ]","Fᵘᵛ is antisymmetric, Tᵘᵛ is symmetric, and contracting one against the other gives zero — a constant free lunch."],
+["Kronecker delta and Levi-Civita","εᵃᵇᶜεᵃᵈᵉ = δᵇᵈδᶜᵉ − δᵇᵉδᶜᵈ","Non-abelian gauge algebra and the epsilon identities collapse pages of work into one line."],
+["Dummy-index hygiene","rename freely; never repeat an index three times","The most common source of wrong answers in a QFT problem set, and entirely preventable."],
+["Contraction and tensor rank","Fᵘᵛ Fᵘᵛ, Rᵘᵛρσ","Building Lorentz scalars out of tensors is how you write down every allowed term in a Lagrangian."],
+["Tensor products and multi-index objects","(A ⊗ B)ᵢⱼ,ₖₗ","Spinor and vector indices coexist on the same object; keeping them straight is half of Dirac algebra."],
+["Trace identities and cyclicity","tr(ABC) = tr(BCA)","Spin sums become gamma-matrix traces, and cyclicity is what makes them collapse."],
+["Hermitian, unitary and normal matrices","A† = A, U†U = 1","Observables are Hermitian, symmetries are unitary. The whole framework rests on this distinction."],
+["Diagonalisation and eigenbases","A = UΛU†","Mass matrices are diagonalised to find physical states; the leftover unitary is the CKM matrix."],
+["Matrix exponentials","U = exp(iθᵃTᵃ)","How a Lie algebra generates a Lie group. Every finite symmetry transformation is one of these."],
+["Quadratic and bilinear forms","½φᵀKφ, ψ̄Mψ","Every free Lagrangian is a quadratic form; every mass term is a bilinear."],
+["Vector spaces and dual spaces","V and V*","Contravariant versus covariant indices is exactly the vector/dual-vector distinction, in disguise."],
+["Inner products and orthogonality","⟨u|v⟩, orthonormal bases","Mode functions are orthogonal, states are normalised, and amplitudes are inner products."]]},
+
+{id:"classical",num:"III",title:"Classical Fields and Variational Calculus",blurb:"The step from a Lagrangian to an equation of motion, and from a symmetry to a conserved quantity. This is where functional thinking starts.",items:[
+["Calculus of variations","δ∫L dt = 0","Vary a path, keep the endpoints fixed, integrate by parts, read off the equation. The core move."],
+["Functional minimisation and extremisation","stationary, not minimal, action","The action is extremised, not minimised — and knowing which saddle you sit on matters later for instantons."],
+["Functional derivatives","δF[φ]/δφ(x), with δφ(x)/δφ(y) = δ⁴(x−y)","Differentiating with respect to a function rather than a variable. Underpins everything in Tier VII."],
+["Euler–Lagrange equations for particles","d/dt(∂L/∂q̇) − ∂L/∂q = 0","The finite-dimensional warm-up. Get fluent here before doing it with infinitely many degrees of freedom."],
+["Euler–Lagrange equations for fields","∂ᵘ(∂ℒ/∂(∂ᵘφ)) − ∂ℒ/∂φ = 0","Hand it a Lagrangian density, it hands back Klein–Gordon, Dirac, or Maxwell. Practise until it is mechanical."],
+["Integration by parts, discarding boundaries","∫d⁴x ∂ᵘJᵤ → 0","Every variational derivation leans on throwing away a surface term. Know when you are allowed to."],
+["Legendre transforms","H = pq̇ − L","Converts Lagrangian to Hamiltonian — and reappears as the map from W[J] to Γ[φ] in Tier VII."],
+["Hamiltonian field theory","π(x) = ∂ℒ/∂φ̇(x)","Canonical quantisation needs the conjugate momentum, so you need the Hamiltonian form first."],
+["Poisson brackets","{q,p} = 1 → [q̂,p̂] = iħ","The classical bracket becomes the quantum commutator. The whole quantisation recipe in one arrow."],
+["Noether's theorem","∂ᵘjᵤ = 0 for each continuous symmetry","Symmetry gives conserved current gives conserved charge. Derive it yourself at least once."],
+["Infinitesimal versus finite transformations","δφ = iεᵃTᵃφ","Symmetry arguments almost always work infinitesimally; the finite version is the exponential of it."],
+["The stress–energy tensor","Tᵘᵛ, with ∂ᵘTᵘᵛ = 0","Noether current for spacetime translations. Energy, momentum and pressure in one object."],
+["Constrained systems and gauge redundancy","A₀ has no conjugate momentum","Gauge fields have a non-invertible Legendre transform. This is why gauge fixing exists at all."],
+["Canonical quantisation of fields","[φ(x,t), π(y,t)] = iδ³(x−y)","Equal-time commutators promote a classical field to an operator-valued distribution."]]},
+
+{id:"relativity",num:"IV",title:"Relativity and Spacetime",blurb:"Lorentz covariance is a constraint you use constantly to guess, check and simplify. Fluency here saves enormous amounts of algebra.",items:[
+["Minkowski metric and signature","ηᵘᵛ = diag(+,−,−,−) — or the other one","Two conventions are in active use. Know yours, and know how to translate someone else's."],
+["Lorentz transformations and boosts","x'ᵘ = Λᵘᵥxᵛ, ΛᵀηΛ = η","The defining condition of the Lorentz group, and the thing every field must transform under somehow."],
+["Rapidity","tanh η = v, boosts add linearly in η","Makes successive boosts additive and cleans up high-energy kinematics considerably."],
+["Four-vectors and invariants","p·p = m², p·x","Building invariants from four-vectors is how you write anything Lorentz-covariant."],
+["The Lorentz group SO(1,3) and its algebra","[Jᵘᵛ, Jρσ] = i(ηᵘρJᵛσ ± …)","The algebra whose representations classify all possible fields: scalar, spinor, vector, tensor."],
+["Light cone and causal structure","spacelike separation ⇒ operators commute","Microcausality is the axiom that forces antiparticles and the spin-statistics theorem to exist."],
+["Proper time and worldlines","dτ² = ds²","The invariant parameter along a trajectory; the starting point for the relativistic point particle action."],
+["Mandelstam variables","s + t + u = Σmᵢ²","The invariant way to describe a 2→2 scattering event; crossing symmetry lives in these variables."],
+["Lorentz-invariant momentum measure","∫d³p/((2π)³ 2E_p)","The invariant measure on the mass shell. It looks arbitrary until you derive it from ∫d⁴p δ(p²−m²)θ(p⁰)."],
+["Relativistic phase space","dΠₙ, decay rates and cross sections","The bridge from a computed amplitude to a number an experiment can measure."],
+["Light-cone coordinates","x± = (x⁰ ± x³)/√2","Standard in high-energy limits, parton physics and string theory; a different, sometimes far easier, split."]]},
+
+{id:"qm",num:"V",title:"Quantum Mechanics Formalism",blurb:"Free QFT is infinitely many harmonic oscillators, and interacting QFT is time-dependent perturbation theory. Both prerequisites are ordinary QM, done well.",items:[
+["Hilbert space, kets and completeness","1 = Σₙ|n⟩⟨n| = ∫dx|x⟩⟨x|","Inserting a complete set of states is the most-used manipulation in the subject."],
+["Operators, adjoints and domains","A†, and when A† ≠ A","Field operators are unbounded and only defined when smeared. Worth knowing that the subtlety is real."],
+["Commutator algebra","[AB,C] = A[B,C] + [A,C]B","Manipulating commutators without expanding everything is a speed skill you will use every day."],
+["Baker–Campbell–Hausdorff","e^A e^B = e^(A+B+½[A,B]+…)","Needed for normal ordering, coherent states, and any manipulation of exponentiated operators."],
+["Harmonic oscillator ladder operators","[a, a†] = 1, H = ω(a†a + ½)","A free quantum field is one of these per momentum mode. Master this and free QFT is bookkeeping."],
+["Fock space and occupation numbers","|n_p₁, n_p₂, …⟩","The state space of a QFT: particles are excitations, and particle number is not fixed."],
+["Bose and Fermi (anti)commutators","[a,a†] = 1 versus {b,b†} = 1","One sign flip separates all of matter from all of radiation, and produces the Pauli principle."],
+["Normal ordering",":a a†: = a†a","Removes the infinite zero-point energy by fiat. Know precisely what is being discarded."],
+["Schrödinger, Heisenberg, interaction pictures","O_H(t) = e^(iHt) O e^(−iHt)","Perturbation theory happens in the interaction picture; getting the picture wrong wrecks the derivation."],
+["Time ordering and the Dyson series","U = T exp(−i∫H_I dt)","The formal solution that generates every Feynman diagram when expanded."],
+["Time-dependent perturbation theory","Fermi's golden rule","The non-relativistic ancestor of the cross-section formula; useful sanity check on QFT results."],
+["The Feynman path integral in QM","⟨x_f|e^(−iHT)|x_i⟩ = ∫𝒟x e^(iS[x])","Derive it once in one dimension and the field-theory version is a change of notation."],
+["Propagators and transition amplitudes","⟨x_f,t_f|x_i,t_i⟩","The object the path integral computes, and the template for the two-point function."],
+["Density matrices and traces","ρ, ⟨O⟩ = tr(ρO)","Needed for thermal field theory, decoherence, and entanglement entropy calculations."],
+["Angular momentum and spin algebra","[Jᵢ,Jⱼ] = iεᵢⱼₖJₖ","SU(2) representation theory in its most familiar clothes. Tier VI is this idea generalised."]]},
+
+{id:"groups",num:"VI",title:"Groups, Algebras and Representations",blurb:"Particles are irreducible representations. Forces are gauge groups. This tier is not optional background — it is the language the Standard Model is stated in.",items:[
+["Groups, subgroups, cosets, quotients","G/H","Symmetry breaking is described by a coset space; Goldstone bosons live in it."],
+["Lie groups and Lie algebras","[Tᵃ,Tᵇ] = if^(abc)Tᶜ","Continuous symmetries are Lie groups; almost all computation happens in the algebra instead."],
+["Generators, structure constants, Jacobi","f^(abc) totally antisymmetric","The structure constants become the three-gluon vertex. Group theory becomes Feynman rules directly."],
+["Representations: fundamental, adjoint, conjugate","(T^a_adj)^(bc) = −if^(abc)","Matter sits in the fundamental, gauge fields in the adjoint. Knowing which is which is essential."],
+["SU(2) representations and Clebsch–Gordan","2 ⊗ 2 = 3 ⊕ 1","Adding spins and isospin; the first non-trivial decomposition everyone learns."],
+["SU(3), Gell-Mann matrices, Young tableaux","3 ⊗ 3̄ = 8 ⊕ 1","Colour and flavour. The tableaux turn representation arithmetic into a drawing exercise."],
+["Casimir operators","C₂(F) = 4/3, C₂(A) = 3 for SU(3)","These numbers appear directly in beta functions and in every QCD colour factor."],
+["Roots, weights and Dynkin diagrams","simple roots, Cartan subalgebra","How Lie algebras are classified; needed for grand unification and for anything beyond SU(3)."],
+["The Poincaré algebra","[Pᵘ,Pᵛ] = 0, [Mᵘᵛ,Pρ] = …","Spacetime symmetry as an algebra; its irreps are what we mean by 'a particle'."],
+["Wigner classification","irreps labelled by (m, s)","Mass and spin are not inputs — they are the two labels the Poincaré group permits. A genuinely deep result."],
+["Little groups","SO(3) massive, ISO(2) massless","Explains why a massive spin-1 has three polarisations and a photon only two."],
+["Clifford algebra and gamma matrices","{γᵘ, γᵛ} = 2ηᵘᵛ","The algebra whose representation is the Dirac spinor. Everything about fermions follows from this line."],
+["Gamma matrix trace technology","tr(γᵘγᵛ) = 4ηᵘᵛ, tr(odd) = 0","Unpolarised cross sections reduce to traces of gamma strings. Pure, high-volume technique."],
+["Dirac, Weyl and Majorana spinors","ψ_L, ψ_R, ψ^c","Three ways to write a spin-½ field; the choice encodes chirality and whether the particle is its own antiparticle."],
+["SL(2,C) and dotted indices","ψ_α, χ̄^(α̇)","The two-component formalism. Cleaner than four-component once you commit, and standard in SUSY."],
+["Fierz identities","spinor bilinear rearrangement","Lets you reorder spinors in a four-fermion operator into a more useful basis."]]},
+
+{id:"functional",num:"VII",title:"Functional and Path-Integral Methods",blurb:"Calculus where the variable is a function. Once generating functionals click, correlation functions become derivatives and diagrams become bookkeeping.",items:[
+["Functionals","F[φ] — a number from a function","The action is a functional. Distinguishing F[φ] from f(x) is the first conceptual hurdle."],
+["The functional integration measure","𝒟φ = Πₓ dφ(x)","Formally ill-defined and used anyway. Know where the informality is buried."],
+["Gaussian functional integrals","∫𝒟φ e^(−½φKφ) = (det K)^(−1/2)","The n-dimensional Gaussian promoted to infinite dimensions. The workhorse of the entire formalism."],
+["The generating functional Z[J]","Z[J] = ∫𝒟φ e^(i(S[φ] + ∫Jφ))","Differentiate with respect to J to pull down fields. All correlators come from this one object."],
+["Connected generating functional W[J]","Z = e^(iW[J])","Taking the log throws away disconnected diagrams automatically — a satisfying piece of combinatorics."],
+["The effective action Γ[φ]","Γ[φ_cl] = W[J] − ∫Jφ_cl","A Legendre transform of functionals. Generates 1PI diagrams and contains all quantum corrections."],
+["1PI diagrams and the effective potential","V_eff, Coleman–Weinberg","Where you actually look to find whether a symmetry breaks once loops are included."],
+["Grassmann numbers","θ₁θ₂ = −θ₂θ₁, θ² = 0","Fermions in the path integral are anticommuting numbers, not ordinary ones. No way around this."],
+["Berezin integration","∫dθ θ = 1, ∫dθ = 0","Integration over Grassmanns gives det K rather than (det K)^(−1/2) — the origin of the fermion loop minus sign."],
+["Sources and Wick contractions from Z[J]","⟨φφ⟩ = (1/i²)δ²Z/δJδJ|_(J=0)","The mechanical route from generating functional to propagator."],
+["Schwinger–Dyson equations","⟨δS/δφ(x)⟩ = source terms","The quantum equations of motion, valid to all orders. Non-perturbative and often underused."],
+["Ward–Takahashi identities","qᵘΓᵘ(p,p+q) = S⁻¹(p+q) − S⁻¹(p)","Symmetry constraints on correlators; they protect the photon mass and relate renormalisation constants."],
+["Faddeev–Popov procedure","Δ_FP = det(δG/δα)","Divides out the infinite gauge orbit volume. This determinant is where ghosts come from."],
+["Ghosts and BRST symmetry","Q² = 0, nilpotent charge","Restores a residual symmetry after gauge fixing and proves unitarity of the non-abelian theory."],
+["Heat kernel and zeta regularisation","det K = exp(−ζ'_K(0))","How to make sense of the determinant of an operator with infinitely many eigenvalues."],
+["Instantons and Euclidean saddles","S_E = 8π²/g², tunnelling","Non-perturbative effects invisible at every order in g, found by locating other saddle points."]]},
+
+{id:"loops",num:"VIII",title:"Loops, Regularisation and Renormalisation",blurb:"The computational core of a first QFT course: turning a diagram into a finite number, and understanding why the infinities in between are harmless.",items:[
+["Wick's theorem","T{φφ} = :φφ: + ⟨0|T{φφ}|0⟩","Converts time-ordered products into sums of propagators. This is what generates diagrams."],
+["Feynman rules from a Lagrangian","vertex = i × (coupling) × (symmetry)","Reading rules off a Lagrangian, in both position and momentum space, without looking them up."],
+["Symmetry factors","1/2, 1/6, …","The least glamorous and most commonly botched part of any diagram calculation."],
+["Diagram topology","connected, amputated, 1PI","Which class of diagram a given quantity needs is half of knowing what to compute."],
+["LSZ reduction","poles of correlators give S-matrix elements","The formal link between Green's functions and things you can measure in a detector."],
+["Feynman parameterisation","1/(AB) = ∫₀¹dx [xA + (1−x)B]⁻²","Combines propagator denominators into one, so the loop momentum can be shifted and symmetrised."],
+["Loop momentum shifts and symmetric integration","ℓᵘℓᵛ → (ℓ²/d)ηᵘᵛ","Standard simplifications inside a loop integral; valid only because the regulator respects the symmetry."],
+["Wick rotation of loop integrals","∫d⁴ℓ → i∫d⁴ℓ_E","Makes the loop integral Euclidean and radially symmetric, and therefore doable."],
+["Angular volume in d dimensions","Ω_d = 2π^(d/2)/Γ(d/2)","The Gamma function enters here, before the divergence structure is even visible."],
+["Dimensional regularisation","d = 4 − 2ε","The default regulator: preserves gauge invariance and Lorentz symmetry, at the price of non-integer dimensions."],
+["Expansion in ε","Γ(ε) = 1/ε − γ_E + O(ε)","Divergences appear as poles in ε. Expanding carefully, including in couplings, is a real technique."],
+["Other regulators","cutoff Λ, Pauli–Villars, lattice","Each breaks something different. Comparing them clarifies what regularisation actually is."],
+["Superficial degree of divergence","D = 4 − E for scalar QED-like theories","Power counting tells you which diagrams diverge, and whether a theory is renormalisable at all."],
+["Counterterms","δ_Z, δ_m, δ_λ","Absorb divergences into redefinitions of parameters already present in the Lagrangian."],
+["Renormalisation schemes","MS, MS-bar, on-shell","A finite answer requires a convention; physical predictions must not depend on which you picked."],
+["Renormalisation group equations","μ dg/dμ = β(g)","Couplings depend on the scale you probe. Arguably the single most important idea in the subject."],
+["Beta functions and running couplings","β(g) = −b₀g³/(16π²) + …","One sign gives asymptotic freedom in QCD, the other gives the Landau pole in QED."],
+["Anomalous dimensions and Callan–Symanzik","(μ∂ᵘ + β∂_g + nγ)G^(n) = 0","How operators and fields scale once quantum corrections are included."],
+["Optical theorem and unitarity cuts","2 Im M(a→a) = Σ_f ∫dΠ|M(a→f)|²","Probability conservation as an exact statement about the imaginary parts of amplitudes."],
+["Källén–Lehmann spectral representation","Δ(p²) = ∫dμ² ρ(μ²)/(p² − μ² + iε)","What a propagator looks like non-perturbatively; separates the particle pole from the continuum."],
+["Anomalies","∂ᵘj⁵ᵤ = (e²/16π²)εᵘᵛρσF_ᵘᵛF_ρσ","A classical symmetry destroyed by quantisation. Constrains which theories can exist at all."]]},
+
+{id:"geometry",num:"IX",title:"Geometry and Topology of Gauge Fields",blurb:"Gauge theory is differential geometry wearing physics notation. This tier is what makes non-abelian fields feel inevitable rather than invented.",items:[
+["Manifolds, charts and tangent spaces","T_pM","The setting for fields; also the point where 'a vector' stops meaning 'an arrow'."],
+["Differential forms and the wedge product","A = A_ᵘdxᵘ, F = dA","Antisymmetry becomes automatic, and Maxwell's equations become two short lines."],
+["Exterior derivative and generalised Stokes","∫_M dω = ∫_∂M ω","One theorem containing the divergence theorem, Green's theorem and the fundamental theorem of calculus."],
+["Hodge star and duality","⋆F, F ∧ ⋆F","Electric–magnetic duality and the theta term are stated most cleanly in this language."],
+["Lie derivative and flows","ℒ_X T","How a tensor changes along a flow; the geometric version of an infinitesimal symmetry."],
+["Covariant derivative as a connection","D_ᵘ = ∂_ᵘ − igAᵃ_ᵘTᵃ","The gauge field is a connection. Minimal coupling stops being a rule and becomes a definition."],
+["Curvature is field strength","F_ᵘᵛ = (i/g)[D_ᵘ, D_ᵥ]","The commutator of covariant derivatives. The non-abelian self-interaction falls out for free."],
+["Fibre bundles and principal bundles","P(M, G)","The precise statement of what a gauge field is globally, and why monopoles can exist."],
+["Parallel transport and Wilson lines","W = P exp(ig∮A·dx)","Gauge-invariant non-local observables; the basis of lattice QCD and of confinement criteria."],
+["Homotopy groups","π₃(SU(2)) = ℤ","Field configurations fall into classes no continuous deformation connects. Topology enters physics here."],
+["Winding number and instanton charge","n = (1/32π²)∫d⁴x tr F_ᵘᵛF̃ᵘᵛ","An integer characterising a field configuration; it labels the vacuum in a non-abelian gauge theory."],
+["Characteristic classes","Chern, Pontryagin","The systematic machinery behind those topological integers."],
+["The index theorem, in outline","dim ker D − dim coker D = topological term","Relates fermion zero modes to topology; the deep reason anomalies are one-loop exact."],
+["Riemannian geometry basics","∇_ᵘ, R^ρ_σᵘᵛ","Needed for QFT in curved spacetime, Hawking radiation, and any move toward quantum gravity."]]},
+
+{id:"beyond",num:"X",title:"Beyond the Core",blurb:"Where a second course goes. Not needed to pass the first one, but each of these reframes something you already know.",items:[
+["Statistical mechanics and partition functions","Z = tr e^(−βH)","Euclidean QFT in d dimensions is statistical mechanics in d dimensions. Same mathematics throughout."],
+["Matsubara formalism","ωₙ = 2πnT, compact imaginary time","Finite-temperature field theory: loop integrals become sums over discrete frequencies."],
+["Critical phenomena and universality","ν, η, scaling exponents","Why wildly different systems share exponents, and why that is the same statement as renormalisation."],
+["Wilsonian RG and block spinning","integrate out shells: Λ → Λ − δΛ","Renormalisation reinterpreted as coarse-graining. Makes non-renormalisable theories respectable again."],
+["Operator product expansion","O(x)O(y) ~ Σₙ Cₙ(x−y)Oₙ(y)","Short-distance behaviour organised systematically; indispensable in QCD phenomenology."],
+["Conformal symmetry and CFT","SO(4,2), primaries and descendants","Scale invariance made precise; the backbone of critical phenomena and holography."],
+["Large-N expansion","1/N as a coupling, 't Hooft counting","A second expansion parameter when the coupling is strong; diagrams organise by topology of the surface."],
+["Supersymmetry algebra","{Q_α, Q̄_α̇} = 2σᵘ_(αα̇)P_ᵘ","The one permitted extension of the Poincaré algebra, and a laboratory for exact results."],
+["Borel summation and renormalons","Borel transform, singularities on the axis","How to extract meaning from a divergent series, and where that procedure fails."],
+["Lattice field theory","discretised action, Monte Carlo importance sampling","Non-perturbative QFT you can actually compute with, plus a concrete definition of the path integral."],
+["Axiomatic foundations","Wightman axioms, reflection positivity","What a QFT is when stated rigorously — and how much of the standard treatment remains unproven."],
+["Modern amplitude methods","spinor-helicity ⟨ij⟩[ij], BCFW recursion","Amplitudes that take pages of Feynman diagrams collapse to a single term in the right variables."]]}
+];
+
+const KEY="qft-math-ladder/v1";
+const LV=["--l0","--l1","--l2","--l3","--l4","--l5"];
+let state={};
+let filter="all";
+let query="";
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function load(){try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){state={};}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+const total=DATA.reduce((n,s)=>n+s.items.length,0);
+const main=document.getElementById("main");
+const railList=document.getElementById("railList");
+
+/* ---------- render ---------- */
+DATA.forEach(sec=>{
+  const el=document.createElement("section");
+  el.className="tier";
+  el.id=sec.id;
+  el.dataset.open="true";
+  el.innerHTML=
+    '<button class="tier-head" aria-expanded="true">'+
+      '<span class="tier-num">'+esc(sec.num)+'</span>'+
+      '<h2>'+esc(sec.title)+'</h2>'+
+      '<span class="tier-meta" data-meta="'+sec.id+'"></span>'+
+    '</button>'+
+    '<p class="tier-blurb">'+esc(sec.blurb)+'</p>'+
+    '<div class="rows"></div>';
+
+  const rows=el.querySelector(".rows");
+  sec.items.forEach((it,i)=>{
+    const id=sec.id+":"+i;
+    const row=document.createElement("div");
+    row.className="row";
+    row.dataset.id=id;
+    row.dataset.hay=(it[0]+" "+it[2]+" "+sec.title).toLowerCase();
+    let rungs="";
+    for(let v=1;v<=5;v++){
+      rungs+='<button class="rung" role="radio" aria-checked="false" data-v="'+v+'" '+
+             'aria-label="'+esc(it[0])+': level '+v+'"></button>';
+    }
+    row.innerHTML=
+      '<div class="row-main">'+
+        '<div class="row-top">'+
+          '<span class="row-name">'+esc(it[0])+'</span>'+
+          '<span class="formula">'+esc(it[1])+'</span>'+
+        '</div>'+
+        '<p class="why">'+esc(it[2])+'</p>'+
+      '</div>'+
+      '<div style="display:flex;align-items:flex-end;gap:8px">'+
+        '<div class="ladder" role="radiogroup" aria-label="Confidence in '+esc(it[0])+', 1 to 5">'+rungs+'</div>'+
+        '<span class="ladder-val">–</span>'+
+      '</div>';
+    rows.appendChild(row);
+  });
+
+  main.appendChild(el);
+
+  const li=document.createElement("li");
+  li.innerHTML='<a href="#'+sec.id+'"><span class="rn">'+esc(sec.num)+'</span>'+
+    '<span class="rt">'+esc(sec.title)+'</span><span class="rc" data-rc="'+sec.id+'"></span></a>'+
+    '<div class="railbar"><i data-rb="'+sec.id+'" style="width:0%"></i></div>';
+  railList.appendChild(li);
+
+  el.querySelector(".tier-head").addEventListener("click",()=>{
+    const open=el.dataset.open==="true";
+    el.dataset.open=open?"false":"true";
+    el.querySelector(".tier-head").setAttribute("aria-expanded",open?"false":"true");
+  });
+});
+
+/* ---------- interaction ---------- */
+main.addEventListener("click",e=>{
+  const rung=e.target.closest(".rung");
+  if(!rung)return;
+  const row=rung.closest(".row");
+  const id=row.dataset.id;
+  const v=+rung.dataset.v;
+  state[id]= state[id]===v ? undefined : v;
+  if(state[id]===undefined) delete state[id];
+  save();
+  paintRow(row);
+  paintStats();
+});
+
+function paintRow(row){
+  const v=state[row.dataset.id]||0;
+  const color=v?"var("+LV[v]+")":"var(--l0)";
+  row.classList.toggle("rated",!!v);
+  row.querySelectorAll(".rung").forEach(r=>{
+    const lit=v>0 && +r.dataset.v<=v;
+    r.classList.toggle("lit",lit);
+    r.style.background=lit?color:"var(--l0)";
+    r.setAttribute("aria-checked", +r.dataset.v===v ? "true":"false");
+  });
+  row.querySelector(".ladder-val").textContent=v||"–";
+  applyFilter(row);
+}
+
+function applyFilter(row){
+  const v=state[row.dataset.id]||0;
+  let ok=true;
+  if(filter==="unrated")ok=v===0;
+  else if(filter==="gap")ok=v===1||v===2;
+  else if(filter==="mid")ok=v===3;
+  else if(filter==="solid")ok=v>=4;
+  if(ok&&query)ok=row.dataset.hay.includes(query);
+  row.classList.toggle("hidden",!ok);
+}
+
+function paintStats(){
+  const vals=[];
+  let dist=[0,0,0,0,0,0];
+  DATA.forEach(sec=>{
+    let n=0,sum=0;
+    sec.items.forEach((it,i)=>{
+      const v=state[sec.id+":"+i]||0;
+      dist[v]++;
+      if(v){n++;sum+=v;vals.push(v);}
+    });
+    const rc=document.querySelector('[data-rc="'+sec.id+'"]');
+    const rb=document.querySelector('[data-rb="'+sec.id+'"]');
+    const mt=document.querySelector('[data-meta="'+sec.id+'"]');
+    const mean=n?sum/n:0;
+    rc.textContent=n+"/"+sec.items.length;
+    rb.style.width=(100*n/sec.items.length).toFixed(0)+"%";
+    rb.style.background=n?"var("+LV[Math.max(1,Math.round(mean))]+")":"var(--l0)";
+    mt.textContent=n?(n+"/"+sec.items.length+" rated · mean "+mean.toFixed(1)):(sec.items.length+" topics");
+  });
+
+  const rated=vals.length;
+  const mean=rated?vals.reduce((a,b)=>a+b,0)/rated:0;
+  document.getElementById("statRated").textContent=rated+"/"+total;
+  document.getElementById("statMean").textContent=rated?mean.toFixed(1):"—";
+  document.getElementById("statGaps").textContent=dist[1]+dist[2];
+  document.getElementById("statSolid").textContent=dist[5];
+  document.getElementById("pct").textContent=Math.round(100*rated/total)+"% rated";
+
+  const d=document.getElementById("distro");
+  d.innerHTML="";
+  const key=document.getElementById("distroKey");
+  key.innerHTML="";
+  const labels=["Unrated","1","2","3","4","5"];
+  for(let v=0;v<=5;v++){
+    if(dist[v]>0){
+      const s=document.createElement("span");
+      s.style.flex=dist[v]+" 0 0";
+      s.style.background="var("+LV[v]+")";
+      if(v===0)s.style.opacity=".45";
+      d.appendChild(s);
+    }
+    const k=document.createElement("div");
+    k.innerHTML='<i class="swatch" style="background:var('+LV[v]+')'+(v===0?';opacity:.45':'')+'"></i>'+
+                labels[v]+" · "+dist[v];
+    key.appendChild(k);
+  }
+
+  document.getElementById("code").value=rated?btoa(JSON.stringify(state)):"";
+}
+
+document.querySelectorAll(".chip[data-filter]").forEach(c=>{
+  c.addEventListener("click",()=>{
+    filter=c.dataset.filter;
+    document.querySelectorAll(".chip[data-filter]").forEach(o=>o.setAttribute("aria-pressed",String(o===c)));
+    document.querySelectorAll(".row").forEach(applyFilter);
+  });
+});
+
+document.getElementById("search").addEventListener("input",e=>{
+  query=e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".row").forEach(applyFilter);
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+  if(!Object.keys(state).length)return;
+  if(!confirm("Clear every rating on the page?"))return;
+  state={};save();
+  document.querySelectorAll(".row").forEach(paintRow);
+  paintStats();
+});
+
+document.getElementById("copyCode").addEventListener("click",async e=>{
+  const t=document.getElementById("code");
+  try{await navigator.clipboard.writeText(t.value);}catch(err){t.select();}
+  e.target.textContent="Copied";
+  setTimeout(()=>e.target.textContent="Copy code",1400);
+});
+
+document.getElementById("applyCode").addEventListener("click",e=>{
+  const t=document.getElementById("code").value.trim();
+  try{
+    const next=JSON.parse(atob(t));
+    if(next&&typeof next==="object"){
+      state=next;save();
+      document.querySelectorAll(".row").forEach(paintRow);
+      paintStats();
+      e.target.textContent="Restored";
+    }else throw 0;
+  }catch(err){e.target.textContent="Bad code";}
+  setTimeout(()=>e.target.textContent="Restore",1400);
+});
+
+/* rail highlight */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      document.querySelectorAll(".rail a").forEach(a=>a.classList.remove("on"));
+      const a=document.querySelector('.rail a[href="#'+en.target.id+'"]');
+      if(a)a.classList.add("on");
+    }
+  });
+},{rootMargin:"-70px 0px -75% 0px"});
+document.querySelectorAll(".tier").forEach(t=>obs.observe(t));
+
+load();
+document.querySelectorAll(".row").forEach(paintRow);
+paintStats();
+</script>
